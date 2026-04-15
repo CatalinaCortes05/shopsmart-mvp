@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSmart MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__content">
+      <p class="eyebrow">ShopSmart MVP</p>
+      <h1>Tienda virtual elegante y funcional</h1>
+      <p class="subtitle">Un proyecto académico con catálogo, carrito y pedidos, construido con Docker, Node.js y PostgreSQL.</p>
+      <div class="hero__actions">
+        <a href="#catalog" class="btn btn--primary">Ver catálogo</a>
+        <a href="#checkout" class="btn btn--secondary">Ir al pedido</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="catalog" class="panel">
+      <div class="panel__header">
+        <div>
+          <h2>Catálogo</h2>
+          <p>Productos cargados desde la API.</p>
+        </div>
+        <button id="refreshBtn" class="btn btn--small">Actualizar</button>
+      </div>
+      <div id="products" class="products"></div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel panel--sticky">
+        <h2>Carrito</h2>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">$0</strong>
+        </div>
+      </section>
+
+      <section id="checkout" class="panel">
+        <h2>Confirmar pedido</h2>
+        <form id="orderForm" class="form">
+          <label>
+            Nombre completo
+            <input type="text" id="customerName" required />
+          </label>
+          <label>
+            Correo electrónico
+            <input type="email" id="customerEmail" required />
+          </label>
+          <button type="submit" class="btn btn--primary btn--full">Generar pedido</button>
+        </form>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Pedidos recientes</h2>
+        <div id="orders" class="orders"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p>ShopSmart MVP · Proyecto académico listo para Docker.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
